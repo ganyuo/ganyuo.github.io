@@ -286,12 +286,10 @@ comment: true
 
 **常见交警手势示意图：**
 
-| 停止信号 | 直行信号 | 左转弯信号 | 右转弯信号 |
-| :---: | :---: | :---: | :---: |
-| ![停止信号](./images/gesture-stop.png) | ![直行信号](./images/gesture-straight.png) | ![左转弯信号](./images/gesture-left.png) | ![右转弯信号](./images/gesture-right.png) |
-| 左臂向前上方直伸 | 两臂左右平伸 | 右臂前平伸，左臂向右前方摆动 | 左臂前平伸，右臂向左前方摆动 |
+![停止信号](./images/gesture.jpg)
 
 ## 3. 交通标志分类
+
 | 类型 | 颜色与形状 | 作用 |
 | --- | --- | --- |
 | 警告标志 | 黄底、黑边、黑图案，等边三角形 | 警告车辆、行人注意危险 |
@@ -309,21 +307,23 @@ comment: true
 | ![警告标志：十字交叉路口](./images/warning-crossroad.png) | ![禁令标志：禁止驶入](./images/prohibition-no-entry.png) | ![指示标志：直行](./images/instruction-straight.png) ![指示标志：向左转弯](./images/instruction-left.png) | ![指路标志：北京 50km](./images/guide-sign.png) |
 | 黄底黑边三角形 | 白底红圈圆形 | 蓝底白图案圆形 | 蓝底白字矩形 |
 
-## 4. 常见禁令标志
-- 禁止通行、禁止驶入、禁止机动车驶入。
-- 禁止左转弯、禁止右转弯、禁止掉头、禁止超车。
-- 禁止停车、禁止长时停车。
-- 限速、解除限速、限高、限宽、限重。
-- 禁止鸣喇叭。
+**常见禁令标志：**
 
-**常见禁令标志示例：**
+![常见禁令标志](./images/prohibition.png)
 
-| 禁止通行 | 禁止驶入 | 限速 40 | 禁止停车 |
-| :---: | :---: | :---: | :---: |
-| ![禁止通行](./images/prohibition-no-pass.png) | ![禁止驶入](./images/prohibition-no-entry-115.png) | ![限速40](./images/prohibition-speed40.png) | ![禁止停车](./images/prohibition-no-parking.png) |
-| 白底红圈，空白 | 红底白横杠 | 白底红圈黑字 | 蓝底红圈红叉 |
+**常见警告标志：**
 
-## 5. 道路标线
+![常见警告标志](./images/warnning.webp)
+
+**常见指示标志：**
+
+![常见指示标志](./images/indication.webp)
+
+**指路标志示例：**
+
+![指路标志示例](./images/direction.webp)
+
+## 4. 道路标线
 - **白色虚线**：可跨越，用于分隔同向车流或指示车行道边缘。
 - **白色实线**：禁止跨越，用于分隔同向车流或路缘。
 - **黄色虚线**：可跨越，用于分隔对向车流。
@@ -375,40 +375,13 @@ comment: true
 
 ## 2. 常见灯光标志
 
-| 左转向灯 | 右转向灯 | 近光灯 | 远光灯 |
-| :---: | :---: | :---: | :---: |
-| ![左转向灯](./images/light-left-turn.png) | ![右转向灯](./images/light-right-turn.png) | ![近光灯](./images/light-low-beam.png) | ![远光灯](./images/light-high-beam.png) |
-| 绿色左箭头 | 绿色右箭头 | 绿色，光线向下倾斜 | 蓝色，光线水平 |
-
-| 前雾灯 | 后雾灯 | 示廓灯/位置灯 | 危险报警闪光灯 |
-| :---: | :---: | :---: | :---: |
-| ![前雾灯](./images/light-front-fog.png) | ![后雾灯](./images/light-rear-fog.png) | ![示廓灯](./images/light-position.png) | ![危险报警闪光灯](./images/light-hazard.png) |
-| 绿色，光线向下并带波浪线 | 黄色，光线水平并带波浪线 | 绿色，两侧灯光向外照射 | 红色三角形感叹号 |
+![常见灯光标志](./images/car_light.webp)
 
 > 记忆要点：**前雾灯为绿色，后雾灯为黄色**，不要记反。雾天应同时开启雾灯、示廓灯、前后位灯和危险报警闪光灯。
 
 ## 3. 常见车内警告灯
 
-**安全与车身类：**
-
-| 安全带未系 | 车门未关 | 安全气囊故障 | 制动系统警告 |
-| :---: | :---: | :---: | :---: |
-| ![安全带未系](./images/warn-seatbelt.png) | ![车门未关](./images/warn-door-open.png) | ![安全气囊故障](./images/warn-airbag.png) | ![制动系统警告](./images/warn-brake.png) |
-| 系好安全带后再行驶 | 停车关好所有车门 | SRS 故障，气囊可能失效 | 立即停车检查制动液、手刹 |
-
-**动力与电气类：**
-
-| 发动机故障 | ABS 故障 | 蓄电池充电故障 | 机油压力报警 |
-| :---: | :---: | :---: | :---: |
-| ![发动机故障](./images/warn-engine.png) | ![ABS故障](./images/warn-abs.png) | ![蓄电池充电故障](./images/warn-battery.png) | ![机油压力报警](./images/warn-oil.png) |
-| 尽快检修，避免大负荷行驶 | 防抱死失效，谨慎驾驶并检修 | 充电系统异常，尽快检修 | 立即停车熄火，检查机油 |
-
-**行驶与温度类：**
-
-| 胎压报警 | 冷却液温度过高 | 燃油不足 | 转向助力故障 |
-| :---: | :---: | :---: | :---: |
-| ![胎压报警](./images/warn-tpms.png) | ![冷却液温度过高](./images/warn-coolant.png) | ![燃油不足](./images/warn-fuel.png) | ![转向助力故障](./images/warn-eps.png) |
-| 检查胎压，低速行驶至维修点 | 停车怠速降温，勿立即开水箱盖 | 尽快加油，避免燃油耗尽 | 转向变沉，低速谨慎行驶并检修 |
+![常见车内警告灯](./images/car_warnning.webp)
 
 > 注意：车辆启动时仪表自检，警告灯短暂亮起属于正常现象；行驶中**红色警告灯**亮起应立即靠边停车检查，**黄色警告灯**亮起应尽快检修。ABS 故障时常规制动仍然有效，但紧急制动时车轮可能抱死，应降低车速、加大车距。
 
