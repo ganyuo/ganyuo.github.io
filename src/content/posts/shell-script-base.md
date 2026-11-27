@@ -1115,7 +1115,298 @@ find ./ -exec echo {} \; -exec echo {} \;
 
 ## sed
 
-还没学会
+&emsp;&emsp;sed（stream editor）是一个流编辑器，用于对文本进行按行的处理，可以实现替换、删除、插入、打印等操作。sed的工作流程是：每次从输入中读入一行，存到模式空间里，然后用脚本中的命令处理这一行并输出，再读入下一行，如此循环，直到输入结束。
+
+&emsp;&emsp;默认情况下sed只把处理结果输出到标准输出，不会修改原文件，如果要直接修改原文件，需要使用`-i`选项。
+
+&emsp;&emsp;sed的语法是`sed [选项] '脚本' 文件`，脚本的一般形式是`[地址]命令`。地址用于指定命令作用的范围，省略地址时表示对所有行生效。
+
+### 选项
+
+常用的选项：
+
+|          |         |
+| :---     | :---    |
+| -n       | 不输出模式空间的默认内容，只输出命令处理的结果 |
+| -e       | 指定多个脚本，一个`-e`对应一条命令 |
+| -i       | 直接修改文件内容，可以跟后缀用于备份原文件 |
+| -E或-r   | 使用扩展[正则表达式](#正则表达式) |
+| -f       | 从脚本文件中读取命令 |
+
+&emsp;&emsp;后面的例子都基于下面这个文件：
+
+```shell
+$ cat ./sed_input.txt
+hello world
+hello sed
+hello awk
+hello find
+```
+
+### 替换
+
+&emsp;&emsp;替换用`s`命令，语法是`s/模式/替换内容/标志`，把每行中与模式匹配的内容替换成指定的内容。举个栗子：
+
+```shell
+# 把每行第一个hello替换成hi
+$ sed 's/hello/hi/' ./sed_input.txt
+hi world
+hi sed
+hi awk
+hi find
+
+# 把每行所有的l替换成L，g表示一行内全部替换
+$ sed 's/l/L/g' ./sed_input.txt
+heLLo worLd
+heLLo sed
+heLLo awk
+heLLo find
+
+# 只替换第2行到第3行中的hello
+$ sed '2,3s/hello/hi/' ./sed_input.txt
+hello world
+hi sed
+hi awk
+hello find
+
+# 只替换包含sed的行中的hello
+$ sed '/sed/s/hello/hi/' ./sed_input.txt
+hello world
+hi sed
+hello awk
+hello find
+```
+
+&emsp;&emsp;替换命令后面常用的标志有：
+
+- g ：替换一行内所有匹配的内容，不加时只替换第一个。
+- p ：打印替换后的行，一般配合`-n`使用。
+- 数字n ：只替换一行内第n个匹配的内容。
+- i或I ：匹配时忽略大小写（GNU sed支持）。
+
+&emsp;&emsp;如果模式或替换内容里含有`/`，可以把分隔符换成其他字符，比如用`|`，这样就不用对`/`转义了。举个栗子：
+
+```shell
+# 把路径中的/usr/local替换成/opt
+$ echo "/usr/local/bin" | sed 's|/usr/local|/opt|'
+/opt/bin
+```
+
+### 删除
+
+&emsp;&emsp;删除用`d`命令，用于删除匹配的行。举个栗子：
+
+```shell
+# 删除第2行
+$ sed '2d' ./sed_input.txt
+hello world
+hello awk
+hello find
+
+# 删除第2行到第3行
+$ sed '2,3d' ./sed_input.txt
+hello world
+hello find
+
+# 删除最后一行
+$ sed '$d' ./sed_input.txt
+hello world
+hello sed
+hello awk
+
+# 删除包含sed的行
+$ sed '/sed/d' ./sed_input.txt
+hello world
+hello awk
+hello find
+
+# 删除空行
+$ sed '/^$/d' ./sed_input.txt
+```
+
+### 打印
+
+&emsp;&emsp;打印用`p`命令，用于输出匹配的行，一般配合`-n`使用，表示只输出匹配的行。举个栗子：
+
+```shell
+# 打印第2行
+$ sed -n '2p' ./sed_input.txt
+hello sed
+
+# 打印第2行到第3行
+$ sed -n '2,3p' ./sed_input.txt
+hello sed
+hello awk
+
+# 打印包含awk的行
+$ sed -n '/awk/p' ./sed_input.txt
+hello awk
+```
+
+&emsp;&emsp;如果不加`-n`，sed会先把每行按默认规则输出一遍，再输出一次`p`命令打印的行，所以匹配的行会出现两次。举个栗子：
+
+```shell
+$ sed '/awk/p' ./sed_input.txt
+hello world
+hello sed
+hello awk
+hello awk
+hello find
+```
+
+### 插入、追加和替换整行
+
+&emsp;&emsp;`i`命令在指定行之前插入一行，`a`命令在指定行之后追加一行，`c`命令用新内容替换指定的行。举个栗子：
+
+```shell
+# 在第2行之前插入一行
+$ sed '2i 插入的内容' ./sed_input.txt
+hello world
+插入的内容
+hello sed
+hello awk
+hello find
+
+# 在第2行之后追加一行
+$ sed '2a 追加的内容' ./sed_input.txt
+hello world
+hello sed
+追加的内容
+hello awk
+hello find
+
+# 用新内容替换第2行到第3行
+$ sed '2,3c 替换的内容' ./sed_input.txt
+hello world
+替换的内容
+hello find
+```
+
+&emsp;&emsp;上面的写法是GNU sed的简写，部分系统上的sed需要写成`2i\`再加一个换行，然后把内容写在下一行。
+
+### 地址
+
+&emsp;&emsp;命令前面的地址用于限定命令作用的行，常用的地址形式有：
+
+- n ：第n行。
+- n,m ：第n行到第m行。
+- n,+m ：第n行及其后面的m行。
+- $ ：最后一行。
+- /正则表达式/ ：与[正则表达式](#正则表达式)匹配的行。
+- /正则表达式1/,/正则表达式2/ ：从匹配正则表达式1的行开始，到匹配正则表达式2的行结束。
+- ! ：对地址取反。
+
+&emsp;&emsp;举个栗子：
+
+```shell
+# 只保留第2行，其余行都删除
+$ sed '2!d' ./sed_input.txt
+hello sed
+
+# 删除从包含sed的行开始，到包含find的行结束的内容
+$ sed '/sed/,/find/d' ./sed_input.txt
+hello world
+
+# 打印从第2行开始的两行，相当于打印第2行到第4行
+$ sed -n '2,+2p' ./sed_input.txt
+hello sed
+hello awk
+hello find
+```
+
+### 引用匹配内容和分组
+
+&emsp;&emsp;在替换内容里，`&`表示整个匹配到的内容。举个栗子：
+
+```shell
+# 给每行的hello加上方括号
+$ sed 's/hello/[&]/' ./sed_input.txt
+[hello] world
+[hello] sed
+[hello] awk
+[hello] find
+```
+
+&emsp;&emsp;还可以用`\(`和`\)`把模式中的一部分括起来作为一个分组，在替换内容里用`\1`、`\2`等按顺序引用分组匹配到的内容。使用`-E`选项时，分组可以直接写成`(`和`)`。举个栗子：
+
+```shell
+# 交换每行第一个域和第二个域的位置（基本正则表达式）
+$ sed 's/\(hello\) \(.*\)/\2 \1/' ./sed_input.txt
+world hello
+sed hello
+awk hello
+find hello
+
+# 使用扩展正则表达式，分组不用加反斜杠
+$ sed -E 's/(hello) (.*)/\2 \1/' ./sed_input.txt
+world hello
+sed hello
+awk hello
+find hello
+```
+
+### 其他常用命令
+
+&emsp;&emsp;除了上面这些，还有几个比较常用的命令：
+
+- y ：按字符一一对应替换，比如`y/lo/LO/`表示把l换成L、o换成O。
+- q ：处理到指定行后退出，常用于只想看文件开头的情况。
+- = ：输出当前行的行号。
+- 多条命令可以用`-e`分别指定，也可以写在同一个脚本里用分号隔开。
+
+```shell
+# 把l替换成L，o替换成O
+$ sed 'y/lo/LO/' ./sed_input.txt
+heLLO wOrLd
+heLLO sed
+heLLO awk
+heLLO find
+
+# 打印前两行后退出，相当于head -n 2
+$ sed '2q' ./sed_input.txt
+hello world
+hello sed
+
+# 输出每行的行号
+$ sed '=' ./sed_input.txt
+1
+hello world
+2
+hello sed
+3
+hello awk
+4
+hello find
+
+# 统计文件的行数，$表示最后一行，=输出行号
+$ sed -n '$=' ./sed_input.txt
+4
+
+# 用-e指定多条命令：先输出行号，再输出内容
+$ sed -n -e '=' -e 'p' ./sed_input.txt
+1
+hello world
+2
+hello sed
+3
+hello awk
+4
+hello find
+```
+
+### 直接修改文件
+
+&emsp;&emsp;前面的例子都只是把结果输出到标准输出，加上`-i`选项后，sed会直接修改文件内容。还可以在`-i`后面跟一个后缀，修改前先把原文件备份成带该后缀的文件。举个栗子：
+
+```shell
+# 直接修改文件，把所有的hello替换成hi
+$ sed -i 's/hello/hi/g' ./sed_input.txt
+
+# 修改前先把原文件备份为sed_input.txt.bak
+$ sed -i.bak 's/hello/hi/g' ./sed_input.txt
+```
+
+&emsp;&emsp;需要注意的是，macOS等系统上使用的是BSD版本的sed，`-i`后面的后缀不能省略，即使不备份也要写成`-i ''`。
 
 ## awk
 
