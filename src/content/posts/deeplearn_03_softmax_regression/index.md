@@ -1,5 +1,5 @@
 ---
-title: '深度学习-softmax回归'
+title: 'PyTorch深度学习-softmax回归'
 published: 2026-11-25 11:32:05
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,softmax回归,图像分类]
@@ -20,8 +20,6 @@ comment: true
 | 二、从零实现 | 读数据、初始化参数、手写 softmax / 模型 / 交叉熵 / 准确率、训练、结果解读 |
 | 三、用 PyTorch 接口实现 | `Flatten` + `Linear`、`CrossEntropyLoss`、`optim.SGD`、训练循环 |
 | 四、对比与小结 | 两套实现对比、调参实验、常见坑 |
-
-文中代码按顺序复制即可运行，除了自动下载的数据集外不需要任何外部文件。
 
 ---
 
