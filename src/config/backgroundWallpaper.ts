@@ -176,7 +176,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 壁纸透明度
 		opacity: 0.9,
 		// 背景模糊度
-		blur: 2,
+		blur: 1.5,
 		// 卡片透明度，0-1之间，值越小越透明
 		cardOpacity: 0.9,
 	},
