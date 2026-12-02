@@ -13,7 +13,7 @@ comment: true
 > 环境：Python 3.9 + `torch 2.8.0` + `torchvision 0.23.0`
 > 数据：Fashion-MNIST（首次运行会自动下载约 30 MB 到 `./data`）
 > 参考主线：《动手学深度学习》(d2l) 第 4.6 节「暂退法（dropout）」
-> 前置阅读：[PyTorch深度学习-权重衰减](/posts/deeplearn_05_weight_decay/)，两篇讲的是同一件事（抑制过拟合）的两种不同手段
+> 前置阅读：同目录《深度学习-权重衰减》，两篇讲的是同一件事（抑制过拟合）的两种不同手段
 
 | 章 | 内容 |
 | --- | --- |
