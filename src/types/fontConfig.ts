@@ -26,6 +26,23 @@ export interface CustomFontProvider {
  * 适用于 Astro Font API 的字体配置，支持自动下载、缓存和优化加载。
  * 支持的 provider：google, fontsource, local, bunny, fontshare, npm 或自定义 provider
  */
+/** 本地字体变体（对应一条 @font-face 声明） */
+export type FontVariant = {
+	/** 字体文件路径（相对项目根目录，如 "./public/assets/fonts/MyFont.woff2"） */
+	src: string[];
+	/** 字重 */
+	weight?: string | number;
+	/** 字体样式 */
+	style?: string;
+	/**
+	 * 该变体覆盖的 Unicode 范围。
+	 * 同一字体按子集拆分成多个文件时，用它让浏览器按需下载对应子集。
+	 */
+	unicodeRange?: [string, ...Array<string>];
+	/** 字体显示策略 */
+	display?: "auto" | "optional" | "fallback" | "block" | "swap";
+};
+
 export type FontDefinition = {
 	/** 字体名称 */
 	name: string;
@@ -45,11 +62,7 @@ export type FontDefinition = {
 	display?: "auto" | "optional" | "fallback" | "block" | "swap";
 	/** 本地字体的额外选项（如 variants 定义） */
 	options?: {
-		variants?: Array<{
-			src: string[];
-			weight?: string | number;
-			style?: string;
-		}>;
+		variants?: FontVariant[];
 		[key: string]: unknown;
 	};
 };
