@@ -3,7 +3,7 @@ title: 'PyTorch深度学习-softmax回归'
 published: 2026-11-25 11:32:05
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,softmax回归,图像分类]
-description: 从分类问题出发讲清 softmax 回归的模型、softmax 运算、交叉熵损失、梯度与数值稳定性，再用 Fashion-MNIST 手写一遍完整训练流程，并对照 PyTorch 接口实现，所有代码可直接运行。
+description: 从分类问题讲起，说明 softmax 回归的模型结构、softmax 运算、交叉熵损失、梯度计算和数值稳定性；然后在 Fashion-MNIST 上从零写一遍训练流程，再对照 PyTorch 接口实现。文中代码都能直接运行。
 author: ganyuo
 pinned: false
 draft: false
@@ -70,7 +70,7 @@ $$
 
 ## 1.4 softmax 运算
 
-logits 是任意实数，可能为负、也不和为 1，不能直接当概率用。softmax 把它们变成合法的概率分布：
+logits 是任意实数，可能为负，也不一定和为 1，不能直接当概率用。softmax 把它们变成合法的概率分布：
 
 $$
 \hat{y}_j = \mathrm{softmax}(\mathbf{o})_j = \frac{\exp(o_j)}{\sum_{k=1}^{K}\exp(o_k)}
@@ -145,7 +145,7 @@ $$
 
 问题就出在 $\hat{y}_j(1-\hat{y}_j)$：当模型**错得很离谱**时（比如正确类概率 $\hat{y}_y \approx 0.001$），这个因子接近 0，梯度也接近 0——**越错越学不动**。而交叉熵没有这个因子，错得越多梯度越大，学得越快。
 
-这就是分类任务标准配置是「softmax + 交叉熵」的原因。此外交叉熵的梯度不会饱和，配合 softmax 还避免了单独求导时的数值问题（框架内部用 `log_softmax` 把两步合在一起算）。
+这就是分类任务普遍采用 softmax + 交叉熵的原因。此外，交叉熵的梯度不会饱和，和 softmax 合起来算还避开了单独求导时的数值问题（框架内部用 `log_softmax` 把两步合并）。
 
 ## 1.7 数值稳定性
 
@@ -161,7 +161,7 @@ print(torch.exp(x) / torch.exp(x).sum(1, keepdim=True))   # tensor([[nan, nan, n
 
 $\exp(1000)$ 在 float32 下是 `inf`，`inf / inf` 就是 `nan`，训练直接崩。
 
-解决办法利用平移不变性：**每行先减去该行的最大值**再算，
+解决办法是利用平移不变性：**每行先减去该行的最大值**再算，
 
 $$
 \mathrm{softmax}(\mathbf{o})_j = \frac{\exp(o_j - \max_k o_k)}{\sum_k \exp(o_k - \max_k o_k)}
@@ -193,7 +193,7 @@ $$
 
 ## 1.9 数据集：Fashion-MNIST
 
-用一个稍难一点的数据集代替手写数字 MNIST：
+这里换一个比手写数字 MNIST 稍难的数据集：
 
 | 属性 | 值 |
 | --- | --- |
@@ -213,7 +213,7 @@ $$
 
 ## 2.1 整体流程
 
-整条流水线如下：
+整个流程：
 
 ```mermaid
 flowchart TD
@@ -566,7 +566,7 @@ for param in net.parameters():
 
 `net.parameters()` 会遍历所有权重和偏置，这里对**权重和偏置都**用了正态初始化（手写版把偏置设成了 0）。差异不影响训练，偏置很快会学出来。
 
-`nn.init` 里的一系列函数都带下划线（`normal_`、`zeros_`、`xavier_uniform_`），表示**原地修改**。如果不想用原地写法，也可以 `with torch.no_grad(): param.normal_(0, 0.01)`。
+`nn.init` 里的一系列函数都带下划线（`normal_`、`zeros_`、`xavier_uniform_`），表示**原地修改**。这些函数内部会自己关闭梯度；想手动控制的话，也可以写成 `with torch.no_grad(): param.normal_(0, 0.01)`。
 
 ### 3.3.3 `nn.CrossEntropyLoss`：最容易踩的坑
 
@@ -612,7 +612,7 @@ for x, y in train_iter:
     trainer.step()
 ```
 
-四步顺序：**清零 → 前向 → 损失 → 反向 → 更新**（清零放在 `backward()` 之前的任意位置都行，习惯上写在最前面）。这和线性回归那一篇完全一致——**换任务、换模型，这个骨架不变**。
+五步顺序：**清零 → 前向 → 损失 → 反向 → 更新**（清零放在 `backward()` 之前的任意位置都行，习惯上写在最前面）。这和线性回归那一篇完全一致——**换任务、换模型，这个骨架不变**。
 
 ## 3.4 运行结果
 
@@ -642,7 +642,7 @@ epoch 10, loss 0.457851, train acc 0.847767, test acc 0.832100
 
 | 维度 | 从零实现 | 接口实现 |
 | --- | --- | --- |
-| 代码量 | 多，需要手写 softmax / 交叉熵 / SGD | 少，三层搞定模型和损失 |
+| 代码量 | 多，需要手写 softmax / 交叉熵 / SGD | 少，三行就写完模型和损失 |
 | 对概念的理解 | 每个公式都得自己写一遍 | 容易「会用但不懂」 |
 | 数值稳定性 | 需要自己处理溢出 | 框架内部已优化 |
 | 可扩展性 | 换模型要改多处 | 换 `nn.Linear` 为多层即可 |
@@ -653,7 +653,7 @@ epoch 10, loss 0.457851, train acc 0.847767, test acc 0.832100
 
 ## 4.2 调参实验
 
-用接口版做单轮实验（10 轮太慢，这里只看 1 个 epoch 后的测试准确率）：
+用接口版做单轮实验（为了省时间，只看 1 个 epoch 后的测试准确率）：
 
 | 学习率 | 1 轮后测试准确率 | 说明 |
 | --- | --- | --- |

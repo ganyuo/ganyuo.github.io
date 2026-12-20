@@ -3,7 +3,7 @@ title: 'PyTorch深度学习-模型构造与参数管理'
 published: 2026-12-01 11:17:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch]
-description: 记录 PyTorch 里怎么搭一个模型：从继承 nn.Module 写自定义模型类，到读取、统计、初始化参数，再到用 state_dict 保存权重、用 torch.export 导出计算图。文中代码都跑过，输出是实际结果。
+description: 记录 PyTorch 里怎么搭一个模型：从继承 nn.Module 写自定义模型类，到读取、统计、初始化参数，再到用 state_dict 保存权重、用 torch.export 导出计算图。文中代码都实际跑过，附的输出就是运行结果。
 author: ganyuo
 pinned: false
 draft: false
@@ -105,7 +105,7 @@ print(y.shape)              # torch.Size([5, 10])
 
 ## 1.3 `nn.Module` 在背后登记了什么
 
-`self.hidden = nn.Linear(20, 256)` 这一句，`nn.Module.__setattr__` 被重写，做了三件事：
+`self.hidden = nn.Linear(20, 256)` 这一句会经过被重写过的 `nn.Module.__setattr__`，它按值的类型分别处理：
 
 1. 发现值是一个 `nn.Module`，把它放进 `self._modules` 字典；
 2. 发现值是 `nn.Parameter`，放进 `self._parameters`；

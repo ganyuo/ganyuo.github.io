@@ -75,7 +75,7 @@ flowchart TD
 
 ## 1.3 相比 LeNet 的关键改进
 
-把 AlexNet 和 1998 年的 LeNet-5 放在一起对比，差异一目了然：
+把 AlexNet 和 1998 年的 LeNet-5 放在一起对比，差别很清楚：
 
 | 对比项 | LeNet-5 | AlexNet |
 | --- | --- | --- |
