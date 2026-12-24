@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-NiN'
 published: 2026-12-09 15:12:46
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,NiN,CNN]
+series: "PyTorch深度学习"
 description: 梳理 NiN（Network In Network）的设计动机与两个核心部件，即 mlpconv 块与全局平均池化；用 PyTorch 从零实现 NiN，并在 Fashion-MNIST 上训练 10 轮，同时分析训练中途 loss 变成 NaN 的原因与修复方案。
 author: ganyuo
 pinned: false

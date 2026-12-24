@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-池化层'
 published: 2026-12-03 10:29:17
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,池化,CNN,下采样]
+series: "PyTorch深度学习"
 description: 从卷积网络为什么需要下采样讲起，给出最大池化与平均池化的定义、手算过程和输出形状公式，说明池化在降维、扩大感受野、局部平移鲁棒性上的作用与代价；再用纯 Python 从零实现支持填充、步幅和多通道的池化并与 PyTorch 对齐；最后梳理 nn.MaxPool2d、nn.AvgPool2d、自适应池化的参数、反向传播、全局平均池化与常见坑。
 author: ganyuo
 pinned: false

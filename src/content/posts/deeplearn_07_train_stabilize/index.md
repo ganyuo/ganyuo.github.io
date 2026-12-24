@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-数值稳定性'
 published: 2026-11-27 15:53:16
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,数值稳定性,初始化]
+series: "PyTorch深度学习"
 description: 从深层网络的连乘讲清梯度消失与梯度爆炸的成因和数值表现，推导 Xavier 与 He 初始化，归纳初始化、激活函数、归一化、残差连接、梯度裁剪、学习率与混合精度等应对手段，并附三组可复现的实验。
 author: ganyuo
 pinned: false

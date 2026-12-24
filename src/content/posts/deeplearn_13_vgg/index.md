@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-VGG'
 published: 2026-12-08 09:58:02
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,VGG]
+series: "PyTorch深度学习"
 description: 梳理 VGG 用 3×3 小卷积核堆叠网络的思路，用 PyTorch 实现 VGG 块并组装 VGG-11，逐层核对尺寸与参数量，最后给出 Fashion-MNIST 的训练演示流程。
 author: ganyuo
 pinned: false

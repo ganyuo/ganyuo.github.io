@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-线性回归'
 published: 2026-11-24 15:50:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,线性回归]
+series: "PyTorch深度学习"
 description: 线性回归的模型、损失函数、解析解与小批量随机梯度下降，配「从零手写」和「PyTorch 接口」两套可运行实现，并对比二者的对应关系与常见坑。
 author: ganyuo
 pinned: false

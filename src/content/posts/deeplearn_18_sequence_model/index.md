@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-序列模型'
 published: 2026-12-22 11:34:20
 category: 学习笔记
 tags: [学习笔记,深度学习,序列模型,PyTorch]
+series: "PyTorch深度学习"
 description: 从序列预测问题出发，介绍马尔科夫假设，并用 PyTorch 实现 MLP 下一个样本预测，对比单步预测与多步预测的误差累积现象。
 author: ganyuo
 pinned: false

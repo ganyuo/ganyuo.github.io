@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-多层感知机'
 published: 2026-11-25 15:28:41
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,多层感知机,激活函数]
+series: "PyTorch深度学习"
 description: 从线性模型的局限说起，解释隐藏层为什么必须配非线性激活函数，比较 ReLU、Sigmoid、Tanh 等常见激活函数的性质与梯度，再用 Fashion-MNIST 手写一遍多层感知机的完整训练流程，并附激活函数、隐藏层宽度、学习率三组对照实验。
 author: ganyuo
 pinned: false

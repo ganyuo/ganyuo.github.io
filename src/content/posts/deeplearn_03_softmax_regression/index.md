@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-softmax回归'
 published: 2026-11-25 11:32:05
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,softmax回归,图像分类]
+series: "PyTorch深度学习"
 description: 从分类问题讲起，说明 softmax 回归的模型结构、softmax 运算、交叉熵损失、梯度计算和数值稳定性；然后在 Fashion-MNIST 上从零写一遍训练流程，再对照 PyTorch 接口实现。文中代码都能直接运行。
 author: ganyuo
 pinned: false

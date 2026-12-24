@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-卷积层'
 published: 2026-12-02 16:45:09
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,卷积,CNN,填充,步幅]
+series: "PyTorch深度学习"
 description: 从全连接层处理图像的三个问题讲起，给出二维互相关（深度学习里所说的「卷积」）的定义与手算过程，说明局部连接、参数共享、平移等变性分别解决了什么问题；推导填充与步幅对输出形状的影响；再用纯 Python 从零实现一个支持 padding、stride 和多通道的卷积，并做性能对比；最后梳理 PyTorch 的 F.conv2d 与 nn.Conv2d、权重形状与参数量，并用一个可训练的卷积核复现边缘检测。
 author: ganyuo
 pinned: false

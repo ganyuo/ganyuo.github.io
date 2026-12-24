@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-模型构造与参数管理'
 published: 2026-12-01 11:17:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch]
+series: "PyTorch深度学习"
 description: 记录 PyTorch 里怎么搭一个模型：从继承 nn.Module 写自定义模型类，到读取、统计、初始化参数，再到用 state_dict 保存权重、用 torch.export 导出计算图。文中代码都实际跑过，附的输出就是运行结果。
 author: ganyuo
 pinned: false

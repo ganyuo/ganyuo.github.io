@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-权重衰减'
 published: 2026-11-26 15:00:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,正则化,权重衰减]
+series: "PyTorch深度学习"
 description: 用「20 个训练样本、200 维特征」的高维线性回归制造严重过拟合，讲清 L2 正则化为什么等价于权重衰减、λ 如何影响训练与泛化，并给出完整实现、损失曲线、λ 扫描和优化器接口写法。
 author: ganyuo
 pinned: false

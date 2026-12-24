@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-基础操作'
 published: 2026-11-20 17:30:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch]
+series: "PyTorch深度学习"
 description: 学深度学习时记下的笔记，大致分两块：“入门准备”（深度学习是什么、环境怎么搭）和“基础实践”（张量、数据预处理、线性代数、自动求导）。文中的代码都可以直接复制运行，按顺序敲一遍就能复现所有结果；个别片段会沿用上文定义过的变量，注释里已经标出。
 author: ganyuo
 pinned: false

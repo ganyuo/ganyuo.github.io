@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-Dropout'
 published: 2026-11-27 15:16:56
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,正则化,Dropout]
+series: "PyTorch深度学习"
 description: 从「模型太容易记住训练集」讲起，说明 dropout 为什么能抑制过拟合、inverted dropout 的缩放与期望保持、集成视角以及它和权重衰减的区别；随后用 Fashion-MNIST 手写一遍完整实现，再用小样本回归实验展示它真正生效的场景。
 author: ganyuo
 pinned: false

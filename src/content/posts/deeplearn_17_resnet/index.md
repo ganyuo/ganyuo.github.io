@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-ResNet'
 published: 2026-12-11 18:50:00
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,ResNet]
+series: "PyTorch深度学习"
 description: 从深层网络的退化问题出发，梳理残差块与快捷连接的设计思路，给出残差网络的 PyTorch 实现，并在 Fashion-MNIST 上完成训练与评估。
 author: ganyuo
 pinned: false

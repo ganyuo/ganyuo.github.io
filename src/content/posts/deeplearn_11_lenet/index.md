@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-LeNet'
 published: 2026-12-05 10:50:05
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch]
+series: "PyTorch深度学习"
 description: 从 LeNet-5 的结构出发，用 PyTorch 逐层搭建模型，并在 Fashion-MNIST 上完成训练与评估，记录训练日志，分析结果并给出改进方向。
 author: ganyuo
 pinned: false

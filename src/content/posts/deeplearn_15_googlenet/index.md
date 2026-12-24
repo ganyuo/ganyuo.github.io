@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-GoogLeNet'
 published: 2026-12-10 10:27:22
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,CNN,GoogLeNet]
+series: "PyTorch深度学习"
 description: 梳理 GoogLeNet 的设计背景与 Inception 块的核心思想，用 PyTorch 逐层搭建完整网络，并在 Fashion-MNIST 上训练 10 轮、分析结果。
 author: ganyuo
 pinned: false

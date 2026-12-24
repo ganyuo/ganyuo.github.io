@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-AlexNet'
 published: 2026-12-05 17:33:11
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,AlexNet]
+series: "PyTorch深度学习"
 description: 梳理 AlexNet 的网络结构与关键改进，用 PyTorch 逐层实现并核对每层输出形状与参数量，最后在 Fashion-MNIST 上训练 10 轮，测试准确率达到 89.3%。
 author: ganyuo
 pinned: false

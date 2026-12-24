@@ -3,6 +3,7 @@ title: 'PyTorch深度学习-批量归一化'
 published: 2026-12-10 17:46:52
 category: 学习笔记
 tags: [学习笔记,深度学习,PyTorch,批量归一化]
+series: "PyTorch深度学习"
 description: 从零推导并实现批量归一化，对照 PyTorch 的 BatchNorm 层，再把它加到 LeNet 上训练 FashionMNIST，对比不同配置下的收敛表现。
 author: ganyuo
 pinned: false
