@@ -9,6 +9,7 @@ import { glob } from "glob";
 import subsetFont from "subset-font";
 import { fontConfig, fontsList } from "../src/config";
 import { collectUsedFontCssVars, toPublicPath } from "../src/utils/fontHelper";
+import { getCopiedPostAssetPaths } from "../src/utils/post-assets";
 import { resolveSiteRoot } from "./site-root";
 
 // ─── 配置 ───────────────────────────────────────────────
@@ -122,7 +123,13 @@ function extractTextFromHtml(html: string): string {
  * 扫描 dist/ 中所有 HTML 文件，提取页面中实际使用的所有字符
  */
 async function collectChars(): Promise<string> {
-	const htmlFiles = await glob(`${DIST_DIR}/**/*.html`);
+	// 文章附件 HTML 不属于站点页面排版，不把其中的字符纳入字体子集
+	const copiedAssetPaths = new Set(
+		(await getCopiedPostAssetPaths(DIST_DIR)).map((file) => path.resolve(file)),
+	);
+	const htmlFiles = (await glob(`${DIST_DIR}/**/*.html`)).filter(
+		(file) => !copiedAssetPaths.has(path.resolve(file)),
+	);
 	const charSet = new Set<string>();
 
 	for (const file of htmlFiles) {

@@ -3,8 +3,10 @@
 // 这里在 astro build 之后扫一遍 dist/ 的 HTML，把内联 JS 过一遍 esbuild。
 
 import fs from "node:fs/promises";
+import path from "node:path";
 import { transformSync } from "esbuild";
 import { glob } from "glob";
+import { getCopiedPostAssetPaths } from "../src/utils/post-assets";
 import { resolveSiteRoot } from "./site-root";
 
 // Cloudflare Pages 上产物在 dist/client，本地在 dist，统一对准真实根目录
@@ -58,7 +60,13 @@ function minifyInline(code: string, file: string): string {
 async function main() {
 	console.log("🗜 Minifying inline scripts in dist/...");
 
-	const htmlFiles = await glob(`${DIST_DIR}/**/*.html`);
+	// 文章附件 HTML 由 post-assets 集成原样复制，不能改动其中的内联脚本
+	const copiedAssetPaths = new Set(
+		(await getCopiedPostAssetPaths(DIST_DIR)).map((file) => path.resolve(file)),
+	);
+	const htmlFiles = (await glob(`${DIST_DIR}/**/*.html`)).filter(
+		(file) => !copiedAssetPaths.has(path.resolve(file)),
+	);
 	let savedBytes = 0;
 	let touchedFiles = 0;
 	let scriptCount = 0;

@@ -56,6 +56,7 @@ import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
 import { dynamicImages } from "./src/integrations/dynamic-images";
+import { postAssets } from "./src/integrations/post-assets";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
@@ -121,6 +122,7 @@ export default defineConfig({
 
 	integrations: [
 		dynamicImages(),
+		postAssets(),
 		swup({
 			theme: false,
 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
